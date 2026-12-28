@@ -1,7 +1,8 @@
-TOR-R2#sh running-config 
+TOR-R2#
+TOR-R2#sh run
 Building configuration...
 
-Current configuration : 937 bytes
+Current configuration : 1028 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -45,16 +46,19 @@ spanning-tree mode pvst
 !
 !
 interface GigabitEthernet0/0
+ description LAN Toronto
  ip address 192.168.20.1 255.255.255.0
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/1
+ description Link to OTT-R1 G0/1
  ip address 10.0.12.2 255.255.255.252
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/2
+ description Link to MTL-R3 G0/1
  ip address 10.0.23.1 255.255.255.252
  duplex auto
  speed auto
@@ -91,3 +95,7 @@ line vty 0 4
 !
 !
 end
+
+
+TOR-R2# 
+TOR-R2#
